@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027, Mercy ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes, Playfair Display, Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Poppins"', 'sans-serif'],
+                    },
+                    colors: {
+                        midnight: '#060714',
+                        gold: '#f5c86b',
+                        roseGold: '#f4978e',
+                        warmWhite: '#fff8f0',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background: radial-gradient(circle at 50% 0%, #1a1030 0%, #0d1026 42%, #060714 100%);
+            color: #fff8f0;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* Fullscreen Interactive Fireworks Canvas */
+        #fireworks-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: auto;
+        }
+
+        /* Foreground Content Layer */
+        #main-content {
+            position: relative;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* Re-enable clicks on interactive elements */
+        #main-content button,
+        #main-content a,
+        #main-content .glass-card,
+        #main-content .parchment-card,
+        #main-content .flip-card {
+            pointer-events: auto;
+        }
+
+        /* Frosted-Glass Parchment Letter Card */
+        .parchment-card {
+            background: linear-gradient(155deg, rgba(16, 14, 34, 0.84) 0%, rgba(10, 11, 24, 0.88) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(244, 151, 142, 0.42);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72), 0 0 42px rgba(244, 151, 142, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(14, 16, 36, 0.68);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(245, 200, 107, 0.28);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+        }
+
+        /* Glowing Typography */
+        .glow-gold {
+            text-shadow: 0 0 16px rgba(245, 200, 107, 0.58), 0 0 34px rgba(245, 200, 107, 0.28);
+        }
+        .glow-rose {
+            text-shadow: 0 0 16px rgba(244, 151, 142, 0.68), 0 0 36px rgba(244, 151, 142, 0.35);
+        }
+
+        /* Preloader Overlay (auto-fades after 2.8s) */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: radial-gradient(circle at center, #1a1030 0%, #060714 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #preloader.hidden-loader {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #preloader-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* Gentle Pulse Animation */
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .animate-gentle-pulse {
+            animation: gentlePulse 2.8s ease-in-out infinite;
+        }
+
+        /* Floating Hearts */
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            animation: floatUpAndFade 2.6s ease-out forwards;
+        }
+        @keyframes floatUpAndFade {
+            0% { transform: translateY(0) scale(0.65) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-220px) scale(1.35) rotate(16deg); opacity: 0; }
+        }
+
+        /* 3D Interactive Flip Cards for 2027 Promises */
+        .flip-card {
+            perspective: 1000px;
+            height: 210px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner,
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(145deg, rgba(244, 151, 142, 0.24), rgba(245, 200, 107, 0.16));
+            border: 1px solid rgba(245, 200, 107, 0.5);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-roseGold/30 selection:text-gold">
+
+    <!-- ==================== 1. LOADING OVERLAY (2.8s Auto-Fade) ==================== -->
+    <div id="preloader">
+        <canvas id="preloader-canvas"></canvas>
+        <div class="relative z-10 text-center px-6 flex flex-col items-center">
+            <p class="text-xs sm:text-sm uppercase tracking-[0.35em] text-gold/85 mb-3">Welcome 2027</p>
+            <h1 class="font-script text-5xl sm:text-7xl md:text-8xl text-transparent bg-clip-text bg-gradient-to-r from-gold via-warmWhite to-roseGold glow-rose leading-tight py-2 animate-gentle-pulse">
+                Happy new year my baby❤️
+            </h1>
+            <p class="mt-3 text-sm sm:text-base text-warmWhite/85 font-light tracking-wide">
+                A sky full of fireworks, made just for you, Mercy...
+            </p>
+            <div class="w-48 h-1 bg-white/15 rounded-full mt-7 overflow-hidden">
+                <div id="loader-bar" class="h-full bg-gradient-to-r from-gold via-roseGold to-gold rounded-full transition-all duration-200" style="width: 0%;"></div>
+            </div>
+            <button id="skip-loader-btn" class="mt-7 px-6 py-2 rounded-full border border-gold/40 bg-white/5 hover:bg-white/15 text-xs uppercase tracking-widest text-warmWhite transition-all active:scale-95 cursor-pointer">
+                Enter Celebration ✨
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== 2. FULLSCREEN INTERACTIVE FIREWORKS CANVAS ==================== -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Floating Quick Finale Button -->
+    <div class="fixed bottom-5 right-5 z-40">
+        <button id="floating-finale-btn" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-gold to-roseGold text-midnight font-semibold text-xs sm:text-sm shadow-[0_0_22px_rgba(245,200,107,0.45)] hover:shadow-[0_0_32px_rgba(244,151,142,0.75)] transition-all active:scale-95 flex items-center gap-2 cursor-pointer">
+            <span>🎆</span> Finale
+        </button>
+    </div>
+
+    <!-- ==================== MAIN CONTENT (100% Visible by Default) ==================== -->
+    <main id="main-content" class="w-full min-h-screen flex flex-col items-center">
+
+        <!-- ==================== 3. GLOWING HERO SECTION ==================== -->
+        <section class="w-full min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 text-center relative py-16">
+            <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full glass-card mb-8 border border-gold/35">
+                <span class="w-2 h-2 rounded-full bg-roseGold animate-ping"></span>
+                <span class="text-xs sm:text-sm uppercase tracking-[0.28em] text-warmWhite font-medium">A New Chapter • 2027</span>
+            </div>
+
+            <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-warmWhite via-gold to-roseGold glow-gold leading-tight">
+                Happy New Year 2027,<br>
+                <span class="font-script text-7xl sm:text-8xl md:text-9xl font-normal text-roseGold glow-rose inline-block mt-1">Mercy</span>
+            </h1>
+
+            <p class="mt-4 font-script text-3xl sm:text-5xl text-gold glow-gold">
+                To My Beautiful Smyle ❤️
+            </p>
+
+            <p class="mt-5 max-w-2xl text-base sm:text-lg text-warmWhite/90 font-light leading-relaxed px-2">
+                Out of every star in the midnight sky, meeting you is my favorite light. Here's to another year of peace, laughter, honesty, and building something truly beautiful together.
+            </p>
+
+            <p class="mt-4 text-xs sm:text-sm text-warmWhite/65 italic">
+                ✨ Tap or click anywhere on the sky to launch fireworks ✨
+            </p>
+
+            <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+                <a href="#love-letter" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-gold to-roseGold text-midnight font-semibold text-sm sm:text-base shadow-[0_0_24px_rgba(244,151,142,0.55)] hover:shadow-[0_0_36px_rgba(245,200,107,0.85)] transition-all active:scale-95 flex items-center gap-2 cursor-pointer">
+                    <span>Read My Letter ↓</span>
+                </a>
+                <button id="send-hearts-btn" class="px-8 py-3.5 rounded-full glass-card text-warmWhite hover:text-gold font-medium text-sm sm:text-base transition-all active:scale-95 flex items-center gap-2 cursor-pointer">
+                    <span>❤️</span> Shower Hearts
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 4. PROMINENTLY VISIBLE LOVE LETTER CARD ==================== -->
+        <section id="love-letter" class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-16">
+            <div class="parchment-card rounded-3xl p-7 sm:p-12 md:p-16 relative overflow-hidden">
+                <!-- Glowing Corner Accents -->
+                <div class="absolute top-0 left-0 w-14 h-14 border-t-2 border-l-2 border-gold/65 rounded-tl-3xl pointer-events-none"></div>
+                <div class="absolute top-0 right-0 w-14 h-14 border-t-2 border-r-2 border-roseGold/65 rounded-tr-3xl pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-14 h-14 border-b-2 border-l-2 border-roseGold/65 rounded-bl-3xl pointer-events-none"></div>
+                <div class="absolute bottom-0 right-0 w-14 h-14 border-b-2 border-r-2 border-gold/65 rounded-br-3xl pointer-events-none"></div>
+
+                <!-- Header -->
+                <div class="text-center mb-10 relative z-10">
+                    <span class="text-xs uppercase tracking-[0.35em] text-gold font-medium">From My Heart to Yours</span>
+                    <h2 class="font-script text-5xl sm:text-6xl md:text-7xl text-transparent bg-clip-text bg-gradient-to-r from-warmWhite via-roseGold to-gold glow-rose mt-3 py-1">
+                        To My Beautiful Smyle ❤️
+                    </h2>
+                    <div class="w-32 h-0.5 bg-gradient-to-r from-transparent via-roseGold to-transparent mx-auto mt-4"></div>
+                </div>
+
+                <!-- Full Verbatim Love Letter (Always 100% Visible) -->
+                <div class="relative z-10 font-serif space-y-6 text-warmWhite text-base sm:text-lg leading-[1.95] sm:leading-[2.05] text-left max-w-2xl mx-auto">
+                    <p class="text-xl sm:text-2xl text-gold italic font-medium">My Dearest Smyle,</p>
+
+                    <p>I honestly don't know where to begin, because sometimes words don't seem sufficient to explain how much someone means to you. But today, I want to try. I want to put my feelings into words, something you can come back to whenever you feel like hearing how special you are to me.</p>
+
+                    <p>First, I want you to know that meeting you is something I genuinely appreciate. Out of all the people in this world, somehow, our paths crossed, and I'm grateful they did. There's something about you that makes me want to know you more, understand you better, make you smile more often and become someone whose presence brings you peace.</p>
+
+                    <p>I may not always have the perfect words, and I may not always know the right thing to say, but one thing I never want you to question is the sincerity of my intentions towards you.</p>
+
+                    <p>I want to be more than just someone who makes you smile when everything is going well. I want to be someone you can talk to when the world feels heavy. Someone you can be silly around without feeling judged. Someone you can share your fears, dreams, random thoughts and even your most unreasonable complaints with.</p>
+
+                    <p>I want to know the little things about you. Your favourite songs, the things that annoy you, the things that make you laugh uncontrollably, the things you're secretly passionate about and the little habits you probably don't even realise you have.</p>
+
+                    <p class="italic text-roseGold text-lg sm:text-xl pl-4 border-l-2 border-roseGold/70">I want to learn you, not just love the version of you that everyone gets to see.</p>
+
+                    <p>And Smyle, please never feel like you have to be perfect around me. You don't have to pretend to be happy every day, you don't have to hide your vulnerable moments, and you don't have to have everything figured out. You're allowed to have bad days, you're allowed to be emotional, you're allowed to make mistakes, and you're allowed to be yourself.</p>
+
+                    <p>I don't want a connection where we only celebrate the beautiful moments. I want something genuine enough to survive misunderstandings, difficult conversations, imperfect days and the realities of life.</p>
+
+                    <p>I want us to grow, individually and together. I want to celebrate your achievements, encourage your ambitions, support your dreams and remind you of your worth whenever you forget it.</p>
+
+                    <p>I hope I become one of those people you instinctively want to tell good news to. I hope my messages become something you look forward to. I hope my presence makes difficult days a little easier and ordinary days a little more beautiful.</p>
+
+                    <p class="italic text-gold text-lg sm:text-xl pl-4 border-l-2 border-gold/70">And if there's one thing I want you to remember, it's this: You are not difficult to love, you are not too much, and you never have to earn the right to be treated with kindness, patience and affection.</p>
+
+                    <p>I want to make memories with you. The spontaneous conversations, the random laughter, the silly arguments, the late-night talks, the unexpected adventures and all those little moments that might seem insignificant today but will mean everything when we look back.</p>
+
+                    <p>I don't know everything the future has planned for us, and I won't pretend to have all the answers. But I know that whatever beautiful thing we're building deserves honesty, effort, patience, understanding and consistency.</p>
+
+                    <p>I want to give you reasons to smile, not reasons to question your place in my life.</p>
+
+                    <p>So whenever you visit this page, whenever you stumble upon these words again, I want you to remember that somewhere in this world, there's someone who genuinely appreciates your existence, admires the woman you are and is happy that he gets to experience a little part of your world.</p>
+
+                    <p class="text-lg sm:text-xl text-roseGold font-medium">Thank you for being you, Smyle.</p>
+
+                    <p>Thank you for the smiles, the conversations, the attention, the moments and the opportunity to get closer to you.</p>
+
+                    <p>If I could make one wish concerning us, it would be that we never lose the willingness to understand each other, that we never become strangers to the little things that made us smile in the beginning, and that we always find reasons to choose kindness, even when things aren't perfect.</p>
+
+                    <p>You deserve beautiful things, beautiful experiences, genuine affection and a love that doesn't leave you guessing.</p>
+
+                    <p>And I hope, in my own little way, I get to be part of those beautiful things.</p>
+
+                    <p class="italic text-warmWhite text-lg sm:text-xl">You're my Smyle, and I hope I always give you something to smile about. ❤️</p>
+
+                    <div class="pt-6">
+                        <p class="text-warmWhite/90 font-light">With all my affection,</p>
+                        <p class="font-script text-4xl sm:text-5xl text-gold glow-gold mt-2">Yours, always. ❤️</p>
+                    </div>
+                </div>
+
+                <!-- Fireworks Finale Button -->
+                <div class="mt-12 pt-8 border-t border-white/15 text-center relative z-10">
+                    <button id="letter-finale-btn" class="px-8 py-4 rounded-full bg-gradient-to-r from-gold to-roseGold text-midnight font-semibold text-sm sm:text-base shadow-[0_0_26px_rgba(245,200,107,0.5)] hover:shadow-[0_0_40px_rgba(244,151,142,0.85)] transition-all active:scale-95 inline-flex items-center gap-2 cursor-pointer">
+                        <span>Trigger a Fireworks Finale for Smyle 🎆</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. INTERACTIVE 2027 PROMISE FLIP CARDS ==================== -->
+        <section class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-12 pb-24">
+            <div class="text-center mb-10">
+                <span class="text-xs uppercase tracking-[0.32em] text-gold/85">Tap or Hover to Reveal</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-warmWhite via-gold to-roseGold mt-2">
+                    My 2027 Promises to You
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1: Patience -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card">
+                            <span class="text-3xl mb-3">🤍</span>
+                            <h3 class="font-serif text-2xl font-semibold text-gold">Patience</h3>
+                            <p class="text-xs text-warmWhite/65 mt-3 uppercase tracking-widest">Tap to reveal</p>
+                        </div>
+                        <div class="flip-card-back glass-card">
+                            <p class="text-sm text-warmWhite leading-relaxed font-light">
+                                Understanding you at your own pace, listening with care, and always choosing kindness even on imperfect days.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Peace -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card">
+                            <span class="text-3xl mb-3">🕊️</span>
+                            <h3 class="font-serif text-2xl font-semibold text-gold">Peace</h3>
+                            <p class="text-xs text-warmWhite/65 mt-3 uppercase tracking-widest">Tap to reveal</p>
+                        </div>
+                        <div class="flip-card-back glass-card">
+                            <p class="text-sm text-warmWhite leading-relaxed font-light">
+                                Being a safe place where you can breathe, be vulnerable, and never feel like you have to pretend to be perfect.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Laughter -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card">
+                            <span class="text-3xl mb-3">✨</span>
+                            <h3 class="font-serif text-2xl font-semibold text-gold">Laughter</h3>
+                            <p class="text-xs text-warmWhite/65 mt-3 uppercase tracking-widest">Tap to reveal</p>
+                        </div>
+                        <div class="flip-card-back glass-card">
+                            <p class="text-sm text-warmWhite leading-relaxed font-light">
+                                Spontaneous talks, silly moments, joyful memories, and always giving my Smyle reasons to smile.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Consistency -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass-card">
+                            <span class="text-3xl mb-3">🌟</span>
+                            <h3 class="font-serif text-2xl font-semibold text-gold">Consistency</h3>
+                            <p class="text-xs text-warmWhite/65 mt-3 uppercase tracking-widest">Tap to reveal</p>
+                        </div>
+                        <div class="flip-card-back glass-card">
+                            <p class="text-sm text-warmWhite leading-relaxed font-light">
+                                Honesty, steady effort, and genuine affection—so you never have to question your place in my life.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FOOTER ==================== -->
+        <footer class="w-full text-center py-10 px-4 border-t border-white/10 text-warmWhite/75 text-xs sm:text-sm">
+            <p class="font-script text-3xl text-roseGold mb-1 glow-rose">Happy New Year 2027, Mercy ❤️</p>
+            <p class="tracking-wide">Made with all my affection for Smyle • 2027</p>
+        </footer>
+    </main>
+
+    <!-- ==================== FIREWORKS & INTERACTIVITY SCRIPT ==================== -->
+    <script>
+        const COLOR_PALETTES = [
+            ['#f5c86b', '#fff8f0', '#ffe3a3'],
+            ['#f4978e', '#f5c86b', '#ffd6cc'],
+            ['#ff7eb3', '#f4978e', '#fff8f0'],
+            ['#f5c86b', '#ff99b5', '#fff8f0']
+        ];
+
+        class Star {
+            constructor(w, h) {
+                this.x = Math.random() * w;
+                this.y = Math.random() * h;
+                this.radius = Math.random() * 1.4 + 0.3;
+                this.alpha = Math.random();
+                this.delta = (Math.random() * 0.015 + 0.005) * (Math.random() > 0.5 ? 1 : -1);
+            }
+            update() {
+                this.alpha += this.delta;
+                if (this.alpha <= 0.12 || this.alpha >= 1) this.delta *= -1;
+            }
+            draw(ctx) {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = '#fff8f0';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class Particle {
+            constructor(x, y, vx, vy, color, size, gravity = 0.04, decay = 0.013, strobe = false) {
+                this.x = x;
+                this.y = y;
+                this.vx = vx;
+                this.vy = vy;
+                this.color = color;
+                this.size = size;
+                this.gravity = gravity;
+                this.decay = decay;
+                this.alpha = 1;
+                this.strobe = strobe;
+                this.trail = [];
+            }
+            update() {
+                this.trail.push({ x: this.x, y: this.y });
+                if (this.trail.length > 4) this.trail.shift();
+                this.vx *= 0.985;
+                this.vy *= 0.985;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+            draw(ctx) {
+                if (this.alpha <= 0) return;
+                ctx.save();
+                const twinkle = this.strobe ? (Math.random() > 0.35 ? 1 : 0.25) : 1;
+                ctx.globalAlpha = Math.max(0, this.alpha * twinkle);
+                if (this.trail.length > 1) {
+                    ctx.beginPath();
+                    ctx.moveTo(this.trail[0].x, this.trail[0].y);
+                    for (let i = 1; i < this.trail.length; i++) ctx.lineTo(this.trail[i].x, this.trail[i].y);
+                    ctx.strokeStyle = this.color;
+                    ctx.lineWidth = this.size * 0.85;
+                    ctx.stroke();
+                }
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class Firework {
+            constructor(sx, sy, tx, ty, type = 'random') {
+                this.x = sx;
+                this.y = sy;
+                this.tx = tx;
+                this.ty = ty;
+                this.palette = COLOR_PALETTES[Math.floor(Math.random() * COLOR_PALETTES.length)];
+                this.type = type === 'random'
+                    ? ['peony', 'willow', 'heart', 'strobe'][Math.floor(Math.random() * 4)]
+                    : type;
+                const angle = Math.atan2(ty - sy, tx - sx);
+                const speed = Math.random() * 3 + 9.5;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.exploded = false;
+                this.distanceToTarget = Math.hypot(tx - sx, ty - sy);
+                this.distanceTraveled = 0;
+            }
+            update(particles) {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.distanceTraveled += Math.hypot(this.vx, this.vy);
+                if (this.distanceTraveled >= this.distanceToTarget || this.y <= this.ty) {
+                    this.explode(particles);
+                    this.exploded = true;
+                }
+            }
+            explode(particles) {
+                if (this.type === 'heart') {
+                    const count = 80;
+                    for (let i = 0; i < count; i++) {
+                        const t = (Math.PI * 2 * i) / count;
+                        const hx = 16 * Math.pow(Math.sin(t), 3);
+                        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                        const scale = Math.random() * 0.08 + 0.25;
+                        const color = i % 3 === 0 ? '#f5c86b' : '#f4978e';
+                        particles.push(new Particle(this.x, this.y, hx * scale, hy * scale, color, 2.2, 0.025, 0.011, true));
+                    }
+                } else if (this.type === 'willow') {
+                    const count = 85;
+                    for (let i = 0; i < count; i++) {
+                        const angle = Math.random() * Math.PI * 2;
+                        const speed = Math.random() * 5.2 + 1.2;
+                        const color = Math.random() > 0.3 ? '#f5c86b' : '#fff8f0';
+                        particles.push(new Particle(this.x, this.y, Math.cos(angle) * speed, Math.sin(angle) * speed, color, 1.8, 0.075, 0.009, false));
+                    }
+                } else {
+                    const count = 72;
+                    const isStrobe = this.type === 'strobe';
+                    for (let i = 0; i < count; i++) {
+                        const angle = Math.random() * Math.PI * 2;
+                        const speed = Math.random() * 6 + 1.4;
+                        const color = this.palette[Math.floor(Math.random() * this.palette.length)];
+                        particles.push(new Particle(this.x, this.y, Math.cos(angle) * speed, Math.sin(angle) * speed, color, Math.random() * 1.8 + 1.2, 0.045, Math.random() * 0.008 + 0.012, isStrobe));
+                    }
+                }
+            }
+            draw(ctx) {
+                ctx.save();
+                ctx.fillStyle = this.palette[0];
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function createFireworkShow(canvasId, includeStars = true) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            const fireworks = [];
+            const particles = [];
+            const stars = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                if (includeStars && stars.length === 0) {
+                    const starCount = Math.min(110, Math.floor((width * height) / 14000));
+                    for (let i = 0; i < starCount; i++) stars.push(new Star(width, height));
+                }
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            function launch(tx, ty, type = 'random') {
+                const sx = width * (0.2 + Math.random() * 0.6);
+                fireworks.push(new Firework(sx, height, tx, ty, type));
+            }
+            function launchRandom(type = 'random') {
+                const tx = width * (0.1 + Math.random() * 0.8);
+                const ty = height * (0.1 + Math.random() * 0.42);
+                launch(tx, ty, type);
+            }
+
+            let running = true;
+            function animate() {
+                if (!running) return;
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.fillStyle = 'rgba(6, 7, 20, 0.22)';
+                ctx.fillRect(0, 0, width, height);
+                if (includeStars) stars.forEach(s => { s.update(); s.draw(ctx); });
+                ctx.globalCompositeOperation = 'lighter';
+                for (let i = fireworks.length - 1; i >= 0; i--) {
+                    fireworks[i].update(particles);
+                    fireworks[i].draw(ctx);
+                    if (fireworks[i].exploded) fireworks.splice(i, 1);
+                }
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    particles[i].update();
+                    particles[i].draw(ctx);
+                    if (particles[i].alpha <= 0) particles.splice(i, 1);
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+            return { launch, launchRandom, stop: () => { running = false; } };
+        }
+
+        const preloaderShow = createFireworkShow('preloader-canvas', false);
+        const mainShow = createFireworkShow('fireworks-canvas', true);
+
+        const preloaderInterval = setInterval(() => preloaderShow.launchRandom(), 380);
+        const loaderBar = document.getElementById('loader-bar');
+        let progress = 0;
+        const barInterval = setInterval(() => {
+            progress += 7;
+            if (progress <= 100) loaderBar.style.width = progress + '%';
+        }, 180);
+
+        function hidePreloader() {
+            const preloader = document.getElementById('preloader');
+            if (preloader.classList.contains('hidden-loader')) return;
+            preloader.classList.add('hidden-loader');
+            clearInterval(preloaderInterval);
+            clearInterval(barInterval);
+            setTimeout(() => preloaderShow.stop(), 850);
+            mainShow.launchRandom('heart');
+            setTimeout(() => mainShow.launchRandom('willow'), 250);
+        }
+
+        // Auto-fade out after 2.8 seconds
+        setTimeout(hidePreloader, 2800);
+        document.getElementById('skip-loader-btn').addEventListener('click', hidePreloader);
+
+        setInterval(() => {
+            if (!document.hidden) {
+                mainShow.launchRandom();
+                if (Math.random() > 0.6) setTimeout(() => mainShow.launchRandom('heart'), 220);
+            }
+        }, 1250);
+
+        document.getElementById('fireworks-canvas').addEventListener('click', (e) => {
+            const type = Math.random() > 0.45 ? 'heart' : 'random';
+            mainShow.launch(e.clientX, e.clientY, type);
+        });
+
+        function triggerFinale() {
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    mainShow.launchRandom(i % 2 === 0 ? 'heart' : 'willow');
+                }, i * 160);
+            }
+        }
+        document.getElementById('letter-finale-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            triggerFinale();
+        });
+        document.getElementById('floating-finale-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            triggerFinale();
+        });
+
+        document.getElementById('send-hearts-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            const symbols = ['❤️', '💖', '💕', '✨', '🌹'];
+            for (let i = 0; i < 18; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('span');
+                    el.className = 'floating-heart text-2xl sm:text-3xl';
+                    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    el.style.left = (Math.random() * 86 + 7) + 'vw';
+                    el.style.bottom = (Math.random() * 20 + 10) + 'vh';
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 2700);
+                }, i * 85);
+            }
+            mainShow.launchRandom('heart');
+        });
+    </script>
+</body>
+</html>
